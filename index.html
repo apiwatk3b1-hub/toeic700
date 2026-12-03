@@ -845,6 +845,93 @@ var TNI_FOCUS = [
   GFX.tt2='<p class="eyebrow" style="margin-bottom:8px">Riverside Art Museum · Today\'s Gallery Talks</p>'+tbl(['Time','Location','Topic'],[['11:00 A.M.','Gallery A','Modern Sculpture'],['1:00 P.M.','Gallery B','Asian Ceramics'],['2:30 P.M.','Gallery C','Landscape Painting'],['4:00 P.M.','Gallery D','Photography']]);
 })();
 
+
+/* ===== แนว TNI รอบ 2 (แต่งใหม่ทั้งหมด) + ตัวช่วยสำหรับไฟล์ถัดไป ===== */
+var TNIX = {
+  g: function(rows){ rows.forEach(function(r){ ITEMS.push({id:r[0],t:'g',cat:r[1],q:r[2],o:r[3],a:r[4],e:r[5],tni:true}); }); },
+  p6: function(label,text,rows){ var p=P6.length; P6.push({label:label,text:text});
+    rows.forEach(function(r,n){ ITEMS.push({id:'ts'+p+'_'+(n+1),t:'s',cat:'Part 6 เติมข้อความ',p:p,b:n+1,q:'ช่องว่าง ('+(n+1)+')',o:r[0],a:r[1],e:r[2],group:'s'+p,tni:true}); }); },
+  r: function(passage,qs){ var p=RP.length; RP.push(passage);
+    qs.forEach(function(r,n){ ITEMS.push({id:'tr'+p+'_'+(n+1),t:'r',cat:'Part 7 '+(r[4]||'อ่านจับใจความ'),p:p,q:r[0],o:r[1],a:r[2],e:r[3],group:'r'+p,tni:true}); }); },
+  l: function(rows){ rows.forEach(function(r){ ITEMS.push({id:r[0],t:'l',cat:'Part 2 ถามตอบ',q:r[1],o:r[2],a:r[3],e:r[4],tni:true}); }); },
+  p3: function(sets){ sets.forEach(function(s){ P3.push(s); SETS[s.id]={kind:'บทสนทนา',tr:s.lines.map(function(l){ return (l[0]==='W'?'ผู้หญิง':(l[0]==='N'?'ผู้ชายคนที่สอง':'ผู้ชาย'))+': '+l[1]; }).join('\n')};
+    if(s.gfx) GFX[s.id]=s.gfx;
+    s.qs.forEach(function(r,n){ ITEMS.push({id:'p3_'+s.id+'_'+(n+1),t:'p3',set:s.id,cat:'Part 3 บทสนทนา',q:r[0],o:r[1],a:r[2],e:r[3],group:s.id,tni:true}); }); }); },
+  p4: function(sets){ sets.forEach(function(s){ P4.push(s); SETS[s.id]={kind:s.kind,tr:s.text};
+    if(s.gfx) GFX[s.id]=s.gfx;
+    s.qs.forEach(function(r,n){ ITEMS.push({id:'p4_'+s.id+'_'+(n+1),t:'p4',set:s.id,cat:'Part 4 บทพูด',q:r[0],o:r[1],a:r[2],e:r[3],group:s.id,tni:true}); }); }); }
+};
+
+TNIX.g([
+ ['tg31','ศัพท์','The company plans to ______ its operations into South America next year.',['expand','enlarge','increase','grow'],0,'expand into + ตลาด/พื้นที่ = ขยายกิจการไปยัง'],
+ ['tg32','ศัพท์','Please ______ the attached document carefully before the meeting.',['review','remind','retain','repeat'],0,'review a document = ตรวจอ่านเอกสาร'],
+ ['tg33','ศัพท์','The museum is closed to the public while the main hall is under ______.',['construction','building','structure','foundation'],0,'under construction = กำลังก่อสร้าง/ปรับปรุง เป็นสำนวนตายตัว'],
+ ['tg34','ศัพท์','Our customer service representatives are ______ 24 hours a day.',['available','capable','eligible','reliable'],0,'available = พร้อมให้บริการ/ติดต่อได้'],
+ ['tg35','ศัพท์','Only employees with a manager\'s ______ may access the financial records.',['authorization','admission','appearance','attention'],0,'authorization = การอนุญาต ต้องได้รับอนุญาตจากผู้จัดการ'],
+ ['tg36','ศัพท์','The hotel received excellent ______ from guests for its cleanliness.',['reviews','views','previews','interviews'],0,'reviews = คำวิจารณ์/รีวิวจากลูกค้า'],
+ ['tg37','ศัพท์','Mr. Ito will ______ the opening speech at the conference.',['deliver','carry','bring','send'],0,'deliver a speech = กล่าวสุนทรพจน์ เป็นคำที่ใช้คู่กัน'],
+ ['tg38','ศัพท์','The factory has ______ strict safety measures since the accident last year.',['implemented','impressed','imported','implied'],0,'implement measures = นำมาตรการมาใช้'],
+ ['tg39','ศัพท์','Free shipping is ______ to orders of $50 or more.',['limited','located','related','attached'],0,'be limited to = จำกัดเฉพาะ'],
+ ['tg40','ศัพท์','Audience members are asked to ______ from using their phones during the performance.',['refrain','prevent','avoid','stop'],0,'refrain from + V-ing = งดเว้น ส่วน avoid ตามด้วย V-ing ได้เลยโดยไม่มี from'],
+ ['tg41','ศัพท์','The CEO expressed her ______ to all employees for their hard work this year.',['gratitude','attitude','altitude','aptitude'],0,'gratitude = ความขอบคุณ (express gratitude to)'],
+ ['tg42','ศัพท์','The supplier offered a 15 percent discount on ______ orders.',['bulk','mass','heavy','wide'],0,'bulk orders = การสั่งซื้อจำนวนมาก'],
+ ['tg43','ศัพท์','Candidates will be ______ on their communication skills and experience.',['evaluated','valued','estimated','calculated'],0,'be evaluated on = ถูกประเมินในด้าน'],
+ ['tg44','ศัพท์','The two companies decided to ______ their resources to develop a new electric car.',['combine','connect','contact','compare'],0,'combine resources = รวมทรัพยากรเข้าด้วยกัน'],
+ ['tg45','ชนิดของคำ','The festival attracted a ______ larger crowd than organizers had expected.',['considerable','considerably','consider','consideration'],1,'ขยายคำเปรียบเทียบ larger ต้องใช้ adverb คือ considerably'],
+ ['tg46','ชนิดของคำ','Our new office chairs are designed for maximum ______.',['comfort','comfortable','comfortably','comforted'],0,'หลัง adjective (maximum) ต้องเป็นคำนาม คือ comfort'],
+ ['tg47','ชนิดของคำ','Ms. Rahman gave a very ______ presentation on market trends.',['inform','informative','information','informatively'],1,'ขยายคำนาม presentation ใช้ adjective คือ informative (ให้ความรู้)'],
+ ['tg48','ชนิดของคำ','All job ______ must submit two letters of reference.',['apply','applicable','applicants','applied'],2,'ต้องเป็นคนที่ส่งเอกสาร (ประธาน) คือ job applicants = ผู้สมัครงาน'],
+ ['tg49','ชนิดของคำ','The repairs were completed more ______ than the manager had expected.',['quick','quickly','quickness','quicker'],1,'ขยายกริยา completed ใช้ adverb คือ more quickly'],
+ ['tg50','ชนิดของคำ','The ______ of the new bridge will reduce travel time across the river.',['construct','constructive','construction','constructed'],2,'The ______ of ต้องเป็นคำนาม คือ construction'],
+ ['tg51','ชนิดของคำ','Customers can choose from a ______ range of colors and sizes.',['wide','widely','width','widen'],0,'ขยายคำนาม range ใช้ adjective คือ a wide range of'],
+ ['tg52','ชนิดของคำ','The board of directors will meet to discuss the company\'s ______ plans.',['expand','expansion','expansively','expands'],1,'คำนามขยายคำนาม expansion plans = แผนการขยายกิจการ'],
+ ['tg53','ตัวเชื่อม','______ you have any questions about your order, please contact our support team.',['Should','Would','Unless','Whereas'],0,'Should you have ... = If you have ... (ประโยคเงื่อนไขแบบกลับประธาน) ออกบ่อยในอีเมลธุรกิจ'],
+ ['tg54','ตัวเชื่อม','The product launch was successful; ______, sales exceeded our expectations.',['in fact','otherwise','instead','nevertheless'],0,'in fact = ที่จริงแล้ว ใช้เสริมว่าดียิ่งกว่าที่พูดไว้'],
+ ['tg55','ตัวเชื่อม','Please turn off all the lights ______ you leave the office.',['before','during','among','since'],0,'before + ประโยค = ก่อนที่จะ ส่วน during และ among ต้องตามด้วยคำนาม'],
+ ['tg56','ตัวเชื่อม','The store will remain open late ______ customers can shop after work.',['so that','in order to','as a result of','such as'],0,'so that + ประโยค = เพื่อที่จะ ส่วน in order to ต้องตามด้วยกริยาช่อง 1'],
+ ['tg57','สรรพนาม','The new interns will be assigned to departments ______ match their interests.',['that','who','what','whose'],0,'ขยาย departments (สิ่งของ) และทำหน้าที่ประธานของ match จึงใช้ that'],
+ ['tg58','สรรพนาม','Applicants must complete the form by ______ and return it to the front desk.',['themselves','them','their','they'],0,'by themselves = ด้วยตนเอง'],
+ ['tg59','กาล/รูปกริยา','Ms. Garcia ______ for the company for ten years when she was promoted to manager.',['had worked','has worked','works','will work'],0,'เหตุการณ์ที่เกิดก่อนอีกเหตุการณ์ในอดีต (was promoted) ใช้ past perfect: had worked'],
+ ['tg60','กาล/รูปกริยา','The marketing report ______ by the end of this week.',['will be finalized','finalized','finalizing','has finalized'],0,'by the end of this week บอกอนาคต และรายงานถูกทำให้เสร็จ จึงใช้ will be finalized']
+]);
+
+TNIX.p6('Memo · Part 6 (แนว TNI)','To: All Staff\nFrom: Daniel Brooks, IT Department\nDate: March 3\nSubject: Password update\n\nFor security reasons, all employees are required to change their computer passwords [1] Friday, March 7. New passwords must be at least ten characters long and include at least one number. [2] If you have trouble [3] your password, please call the help desk at extension 420. Thank you for your [4].',[
+ [['by','until','since','within'],0,'by + วันที่ = ภายในกำหนดเวลา (deadline)'],
+ [['Passwords that do not meet these requirements will not be accepted.','The IT department moved to the fifth floor last year.','Our new printers will be installed next month.','Many employees enjoy the cafeteria\'s new menu.'],0,'ต่อจากประโยคเรื่องเงื่อนไขรหัสผ่าน ต้องเป็นประโยคที่พูดถึงเงื่อนไขนั้นต่อ'],
+ [['changing','change','to changing','changed'],0,'have trouble + V-ing = มีปัญหาในการทำ'],
+ [['cooperation','cooperate','cooperative','cooperatively'],0,'หลัง your ต้องเป็นคำนาม Thank you for your cooperation']
+]);
+TNIX.p6('Advertisement · Part 6 (แนว TNI)','Looking for a reliable moving company? Swift Movers has helped families and businesses relocate [1] over 20 years. Our trained staff will pack, load, and deliver your belongings [2]. [3] Call us today for a free estimate, and receive a 10 percent discount if you book before the end of the month. We look forward to [4] you.',[
+ [['for','since','during','by'],0,'for + ระยะเวลา (over 20 years) ใช้กับ present perfect'],
+ [['safely','safe','safety','safer'],0,'ขยายกริยา deliver ใช้ adverb คือ safely'],
+ [['We also offer storage units for short-term and long-term use.','Our office will be closed for renovations next year.','The company was sold to a new owner last week.','Please return the form to the human resources department.'],0,'บทนี้เป็นโฆษณาบริการ ประโยคที่เพิ่มบริการอีกอย่าง (ห้องเก็บของ) เข้ากับเนื้อหาที่สุด'],
+ [['serving','serve','served','be served'],0,'look forward to + V-ing (to ในที่นี้เป็นบุพบท)']
+]);
+TNIX.p6('Letter · Part 6 (แนว TNI)','Dear Mr. Watanabe,\n\nThank you for your interest in the sales associate position at Brightway Electronics. We were very [1] with your qualifications and would like to invite you for an interview. The interview [2] at our main office on Tuesday, May 14, at 10:00 A.M. [3] Please bring a copy of your résumé and a valid photo ID. If this time is not [4] for you, please let us know as soon as possible.\n\nSincerely,\nKaren Holt, Human Resources',[
+ [['impressed','impressive','impressing','impression'],0,'คนรู้สึกประทับใจใช้ impressed (be impressed with)'],
+ [['will take place','took place','has taken place','taking place'],0,'สัมภาษณ์ยังไม่เกิดขึ้น ใช้อนาคต will take place'],
+ [['It should last about one hour.','We have received many complaints about our products.','Our store hours have been extended.','The position was filled last month.'],0,'ประโยคต่อจากวันเวลาสัมภาษณ์ บอกว่าใช้เวลาประมาณ 1 ชั่วโมง เข้ากันที่สุด'],
+ [['convenient','conveniently','convenience','convene'],0,'หลัง is not ใช้ adjective คือ convenient (สะดวก)']
+]);
+TNIX.p6('Notice · Part 6 (แนว TNI)','NOTICE\n\nStarting next Monday, the Fairview Public Library will extend its weekday hours. The library will now close at 9:00 P.M. [1] 7:00 P.M. This change is a [2] to requests from students and working adults. [3] Weekend hours will remain the same. For more information, visit our Web site or [4] the front desk.',[
+ [['instead of','because of','in addition to','according to'],0,'instead of = แทนที่จะเป็น ปิด 3 ทุ่มแทน 1 ทุ่ม'],
+ [['response','respond','responsive','responded'],0,'a ______ to ต้องเป็นคำนาม คือ a response to (การตอบสนองต่อ)'],
+ [['Many patrons said they could not visit during the day.','The library was built in 1965.','The parking lot will be repaved next year.','The café sells sandwiches and coffee.'],0,'อธิบายเหตุผลต่อว่าทำไมขยายเวลา (คนมาไม่ได้ตอนกลางวัน)'],
+ [['contact','contacts','contacted','contacting'],0,'โครงสร้างขนานกับ visit (กริยาช่อง 1 แบบคำสั่ง) จึงใช้ contact']
+]);
+TNIX.p6('Email · Part 6 (แนว TNI)','Dear Valued Customer,\n\nWe are writing to let you know that your order #4471 has been [1]. Unfortunately, one item, the blue desk lamp, is temporarily out of stock. [2] We expect it to be available again in two weeks. You may wait for the item, or we can issue a full refund for it. [3], the rest of your order will arrive on Thursday as scheduled. We apologize for any [4] this may cause.',[
+ [['shipped','shipping','ship','shipment'],0,'has been + V3 (passive) คำสั่งซื้อถูกส่งแล้ว'],
+ [['It will be sent separately as soon as it arrives in our warehouse.','Our company was founded in 2005.','Please check our new spring catalog.','Thank you for applying for the position.'],0,'ต่อจากเรื่องสินค้าหมด บอกว่าจะส่งแยกให้ภายหลัง'],
+ [['Either way','Instead','Otherwise','For example'],0,'either way = ไม่ว่าจะเลือกแบบไหน (รอหรือขอคืนเงิน) ของที่เหลือก็มาตามกำหนด'],
+ [['inconvenience','inconvenient','inconveniently','inconvenienced'],0,'any + คำนาม จึงใช้ inconvenience']
+]);
+TNIX.p6('Article · Part 6 (แนว TNI)','BLUE RIVER BANK TO OPEN NEW BRANCHES\n\nBlue River Bank announced yesterday that it will open four new branches in the northern region by the end of the year. The bank\'s president, Hannah Cole, said the decision was based on a [1] increase in the number of customers in the area. Each new branch [2] about fifteen local staff members. [3] In addition, the bank plans to offer longer opening hours on Saturdays. Customers will also be able to use [4] mobile app to make appointments.',[
+ [['significant','significance','significantly','signify'],0,'ขยายคำนาม increase ใช้ adjective คือ significant'],
+ [['will employ','employed','has employed','employing'],0,'สาขายังไม่เปิด จึงใช้อนาคต will employ'],
+ [['Hiring for these positions will begin next month.','The bank was criticized for its high fees in 1998.','Many residents enjoy hiking in the northern mountains.','The president plans to retire next week.'],0,'ต่อจากเรื่องจ้างพนักงาน 15 คน บอกว่าจะเริ่มรับสมัครเมื่อไร'],
+ [['its','their','it\'s','his'],0,'อ้างถึงธนาคาร (เอกพจน์ สิ่งของ) ใช้ its ส่วน it\'s = it is']
+]);
+
 /* ===== logic ===== */
 var store = {
   get: function(k, d){ try{ var v = localStorage.getItem('t700:'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
