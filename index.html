@@ -232,6 +232,7 @@ td.n{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
 :root[data-toon="1"] .coach .say{border:3px solid var(--ink); border-radius:18px 14px 20px 6px; box-shadow:3px 3px 0 var(--shade); background:var(--surface)}
 :root[data-toon="1"] .coach .who{color:var(--accent)}
 :root[data-toon="1"] .coach .face svg{background:var(--mustard); border:3px solid var(--ink); border-radius:50%; box-shadow:3px 3px 0 var(--shade)}
+ul.tni{margin:10px 0 0; padding-left:18px; display:grid; gap:6px; line-height:1.55}
 .coach .faces{display:flex; flex:none}
 .coach .faces.trio .face + .face{margin-left:-16px}
 .coach .face{display:block; line-height:0}
@@ -714,6 +715,136 @@ P4.forEach(function(s){ SETS[s.id]={kind:s.kind,tr:s.text};
 var ITEMS = G.concat(RQ, LQ, ALLNEW);
 ITEMS.forEach(function(it){ if(it.t==='r'||it.t==='s'){ it.group=it.t+it.p; } else if(it.set){ it.group=it.set; } });
 
+
+/* ===== ชุดแนว TNI: ข้อสอบแต่งใหม่ทั้งหมด ตามแนวที่เอกสารติว TNI เน้น (ไม่ได้คัดลอกจากเอกสาร) ===== */
+var TNI_FOCUS = [
+  ['Part 5','ศัพท์และคำที่ใช้คู่กันในงานธุรกิจออกมากที่สุด รองลงมาคือชนิดของคำ (คำนาม/คุณศัพท์/กริยาวิเศษณ์) และคำเชื่อมอย่าง Now that, as long as, Not only ... but also'],
+  ['Part 6','มีข้อเลือกประโยคใส่ช่องว่างแทบทุกบท ต้องดูประโยคก่อนและหลังช่องว่าง'],
+  ['Part 7','แชตและข้อความโต้ตอบออกบ่อย มักถามว่า "ผู้เขียนหมายความว่าอะไรเมื่อพิมพ์ว่า ..." และบทอ่านหลายบทที่ต้องโยงข้อมูลข้ามบท'],
+  ['Listening','มีคำถาม Look at the graphic, ถามว่าผู้พูดน่าจะเป็นใคร จะทำอะไรต่อ และเสนอจะทำอะไรให้']
+];
+(function(){
+  var TG = [
+   ['tg1','ชนิดของคำ','The new scheduling software has greatly improved the ______ of our delivery team.',['efficient','efficiently','efficiency','more efficient'],2,'โครงสร้าง the ______ of ต้องเป็นคำนาม จึงใช้ efficiency (ประสิทธิภาพ)'],
+   ['tg2','ชนิดของคำ','Ms. Park responded ______ to every complaint posted on the store\'s Web site.',['prompt','promptly','promptness','prompted'],1,'ขยายกริยา responded ต้องใช้ adverb คือ promptly (อย่างรวดเร็ว)'],
+   ['tg3','ชนิดของคำ','It is ______ that all receipts be submitted with the travel expense form.',['essence','essential','essentially','essentials'],1,'It is + adjective + that ... จึงใช้ essential (จำเป็นมาก)'],
+   ['tg4','ชนิดของคำ','Harlow Bakery is famous for its ______ priced pastries and friendly service.',['reason','reasonable','reasonably','reasoning'],2,'ขยาย priced ซึ่งทำหน้าที่เป็นคุณศัพท์ ต้องใช้ adverb คือ reasonably priced (ราคาสมเหตุสมผล)'],
+   ['tg5','ชนิดของคำ','The consultant made several useful ______ for reducing energy costs.',['recommend','recommended','recommendations','recommending'],2,'หลัง several useful ต้องเป็นคำนามพหูพจน์ จึงใช้ recommendations'],
+   ['tg6','ชนิดของคำ','Mr. Okafor\'s ______ to the project was praised by the entire department.',['contribute','contributed','contribution','contributing'],2,'หลังคำแสดงความเป็นเจ้าของ (Mr. Okafor\'s) ต้องเป็นคำนาม จึงใช้ contribution'],
+   ['tg7','ชนิดของคำ','Please handle the glass display cases ______ when moving them to the new store.',['caution','cautious','cautiously','cautioned'],2,'ขยายกริยา handle ต้องใช้ adverb คือ cautiously (อย่างระมัดระวัง)'],
+   ['tg8','ชนิดของคำ','Tickets for the outdoor concert are ______ at the information booth near the main gate.',['avail','available','availability','availably'],1,'หลัง be (are) ใช้ adjective คือ available (มีจำหน่าย/หาได้)'],
+   ['tg9','ศัพท์','According to the ______ of the warranty, repairs are free for the first two years.',['conditions','directions','positions','occasions'],0,'the conditions of the warranty = เงื่อนไขของการรับประกัน เป็นคำที่ใช้คู่กันบ่อย'],
+   ['tg10','ศัพท์','Customers who wish to cancel an order must ______ the store within 24 hours of purchase.',['notify','agree','reply','respond'],0,'notify + คน/องค์กร ได้เลย (แจ้งให้ทราบ) ส่วน reply และ respond ต้องมี to ก่อนกรรม'],
+   ['tg11','ศัพท์','The training session will ______ new employees with the company\'s safety rules.',['familiarize','inform','explain','introduce'],0,'familiarize somebody with something = ทำให้คุ้นเคยกับ ส่วน inform ใช้กับ of/about และ introduce ใช้กับ to'],
+   ['tg12','ศัพท์','Due to rising fuel costs, the airline has decided to ______ its ticket prices by 5 percent.',['raise','rise','arise','grow'],0,'raise เป็นกริยาที่ต้องมีกรรม (raise prices = ขึ้นราคา) ส่วน rise ไม่มีกรรม'],
+   ['tg13','ศัพท์','The marketing team will ______ a survey to learn more about customer preferences.',['conduct','attend','operate','behave'],0,'conduct a survey = ทำการสำรวจ เป็นคำที่ใช้คู่กันในข้อสอบบ่อยมาก'],
+   ['tg14','ศัพท์','Ms. Chen was ______ to the position of regional sales director last month.',['promoted','proceeded','raised','lifted'],0,'be promoted to + ตำแหน่ง = ได้เลื่อนตำแหน่งเป็น'],
+   ['tg15','ศัพท์','Because of the heavy rain, the outdoor product launch has been ______ until next week.',['postponed','expired','prevented','reserved'],0,'postpone until ... = เลื่อนออกไปจนถึง ... เข้ากับเหตุผลเรื่องฝนตกหนัก'],
+   ['tg16','ศัพท์','Applicants must have a ______ driver\'s license and at least two years of experience.',['valid','valuable','various','vacant'],0,'a valid license = ใบอนุญาตที่ยังไม่หมดอายุ'],
+   ['tg17','ศัพท์','The ______ edition of the cookbook includes thirty new recipes.',['revised','reviewed','reversed','refused'],0,'revised edition = ฉบับปรับปรุง จึงมีสูตรใหม่เพิ่มเข้ามา'],
+   ['tg18','ศัพท์','Please keep your receipt as ______ of purchase.',['proof','sample','sign','figure'],0,'proof of purchase = หลักฐานการซื้อ เป็นสำนวนตายตัว'],
+   ['tg19','ตัวเชื่อม','______ the new warehouse is open, orders can be shipped within one day.',['Now that','Even though','In case of','Rather than'],0,'Now that + ประโยค = ในเมื่อ/เพราะตอนนี้ ... แล้ว ส่วน In case of และ Rather than ต้องตามด้วยคำนาม'],
+   ['tg20','ตัวเชื่อม','Employees may work from home on Fridays ______ they finish their weekly reports on time.',['as long as','in spite of','because of','even if'],0,'as long as = ตราบใดที่/โดยมีเงื่อนไขว่า ตรงกับความหมายว่าทำงานที่บ้านได้ถ้าส่งรายงานทัน'],
+   ['tg21','ตัวเชื่อม','Not only ______ the new model lighter, but it also has a longer battery life.',['is','does','has','it'],0,'Not only ขึ้นต้นประโยคต้องสลับกริยากับประธาน และ lighter เป็นคุณศัพท์ จึงใช้ is (Not only is the model lighter)'],
+   ['tg22','ตัวเชื่อม','The seminar was well attended ______ the bad weather.',['despite','although','unless','because'],0,'หลังช่องว่างเป็นคำนาม (the bad weather) และมีความหมายขัดแย้ง จึงใช้ despite'],
+   ['tg23','ตัวเชื่อม','______ the director nor her assistant was available to answer questions.',['Neither','Either','Both','Not only'],0,'คู่กับ nor ต้องใช้ Neither (neither ... nor ... = ไม่ทั้งสอง)'],
+   ['tg24','สรรพนาม','The employees ______ suggestions were selected will receive a gift card.',['whose','who','whom','which'],0,'ช่องว่างตามด้วยคำนาม (suggestions) และแสดงความเป็นเจ้าของ จึงใช้ whose'],
+   ['tg25','สรรพนาม','Mr. Diaz asked his assistant to check the figures, but in the end he reviewed the report ______.',['himself','him','his','he'],0,'by himself / ทำเอง ใช้ reflexive pronoun himself เน้นว่าเขาทำเอง'],
+   ['tg26','สรรพนาม','Ms. Lopez thanked the volunteers for ______ hard work during the festival.',['their','them','they','themselves'],0,'หน้าคำนาม (hard work) ต้องใช้คำแสดงความเป็นเจ้าของ their'],
+   ['tg27','กาล/รูปกริยา','By the time the new manager arrives next month, the renovation ______.',['will have been completed','has completed','completes','was completed'],0,'By the time + อนาคต ใช้ future perfect และงานปรับปรุงถูกทำ จึงเป็น passive: will have been completed'],
+   ['tg28','กาล/รูปกริยา','Visitors should avoid ______ flash photography inside the museum.',['using','to use','use','used'],0,'avoid + V-ing เสมอ จึงใช้ using'],
+   ['tg29','กาล/รูปกริยา','All packages ______ before they leave the warehouse.',['are inspected','inspect','are inspecting','inspection'],0,'กล่องถูกตรวจ (ไม่ได้ตรวจเอง) จึงใช้ passive: are inspected'],
+   ['tg30','บุพบท','The new branch office is located ______ the bank and the post office.',['between','among','within','along'],0,'between A and B = ระหว่างสองสิ่ง ส่วน among ใช้กับสามสิ่งขึ้นไป']
+  ];
+  TG.forEach(function(r){ ITEMS.push({id:r[0],t:'g',cat:r[1],q:r[2],o:r[3],a:r[4],e:r[5],tni:true}); });
+
+  /* Part 6 */
+  var p6a=P6.length;
+  P6.push({label:'Email · Part 6 (แนว TNI)',text:'To: All Tenants\nFrom: Westbrook Property Management\nSubject: Elevator maintenance\n\nPlease be advised that the elevators in Building B [1] on Saturday, October 12, from 8:00 A.M. to 4:00 P.M. During this time, residents will need to use the stairs. [2] We understand that this may be [3] for some residents, especially those on the upper floors. If you need help carrying heavy items that day, please contact the front desk in [4].'});
+  P6.push({label:'Article · Part 6 (แนว TNI)',text:'RIVERA COFFEE EXPANDS DELIVERY\n\nRivera Coffee announced this week that its delivery service [1] to three new neighborhoods next month: Eastgate, Hillview, and Pine Park. Customers can place orders through the company\'s mobile app. [2], first-time app users will receive a free pastry with any order over $10. [3] According to owner Sofia Rivera, the expansion was made possible by the [4] of five new delivery drivers.'});
+  [
+   ['ts1',p6a,1,['will be serviced','were serviced','have serviced','servicing'],0,'วันที่ซ่อมยังมาไม่ถึง และลิฟต์ถูกซ่อม (passive) จึงใช้ will be serviced'],
+   ['ts2',p6a,2,['The work is necessary to meet new safety standards.','The building was constructed in 1995.','Our office will move to a new location next year.','Thank you for paying your rent on time.'],0,'ประโยคที่ใส่ต้องอธิบายต่อเรื่องการซ่อมลิฟต์ ว่าทำไมต้องซ่อม จึงเข้ากับเรื่องที่สุด'],
+   ['ts3',p6a,3,['inconvenient','inconvenience','inconveniently','inconvenienced'],0,'หลัง be ใช้ adjective คือ inconvenient (ไม่สะดวก)'],
+   ['ts4',p6a,4,['advance','ahead','before','early'],0,'in advance = ล่วงหน้า เป็นสำนวนตายตัว'],
+   ['ts5',p6a+1,1,['will expand','expanding','to expand','expansion'],0,'มี next month บอกอนาคต และช่องว่างต้องเป็นกริยาแท้ของประโยค จึงใช้ will expand'],
+   ['ts6',p6a+1,2,['In addition','However','Otherwise','Instead'],0,'ประโยคหลังเพิ่มข้อดีอีกข้อ (ของแถม) จึงใช้ In addition (นอกจากนี้)'],
+   ['ts7',p6a+1,3,['The offer is valid until the end of the month.','Coffee beans are grown in many tropical countries.','The company opened its first store in 2010.','Drivers must wear a uniform at all times.'],0,'ประโยคก่อนหน้าพูดถึงโปรโมชันขนมฟรี ประโยคที่ต่อได้ดีที่สุดคือบอกระยะเวลาของโปรโมชัน'],
+   ['ts8',p6a+1,4,['hiring','hire','hired','hires'],0,'หลัง the ... of ใช้คำนาม/gerund คือ the hiring of (การจ้าง)']
+  ].forEach(function(r){ ITEMS.push({id:r[0],t:'s',cat:'Part 6 เติมข้อความ',p:r[1],b:r[2],q:'ช่องว่าง ('+r[2]+')',o:r[3],a:r[4],e:r[5],group:'s'+r[1],tni:true}); });
+
+  /* Part 7 */
+  function addR(passage, qs){
+    var p=RP.length; RP.push(passage);
+    qs.forEach(function(r,n){ ITEMS.push({id:'tr'+p+'_'+(n+1),t:'r',cat:'Part 7 '+r[4],p:p,q:r[0],o:r[1],a:r[2],e:r[3],group:'r'+p,tni:true}); });
+  }
+  addR({label:'Text message chain · Part 7 (แนว TNI)',text:'Kevin Lam (9:12 A.M.)\nHi Nina, I\'m at the Dalton Hotel for the client presentation, but the projector in the meeting room isn\'t working.\n\nNina Ortiz (9:14 A.M.)\nOh no. The presentation starts at 10, right?\n\nKevin Lam (9:15 A.M.)\nYes. I brought my laptop, but I can\'t show the slides without a projector.\n\nNina Ortiz (9:17 A.M.)\nI\'ll call the hotel\'s front desk. They usually keep spare equipment.\n\nKevin Lam (9:18 A.M.)\nThat would be great. I\'ll print a few copies of the slides just in case.\n\nNina Ortiz (9:26 A.M.)\nGood news. Someone from the hotel is on the way with a replacement.'},[
+    ['Why did Mr. Lam contact Ms. Ortiz?',['A piece of equipment is not working.','He forgot his laptop.','The client canceled the meeting.','He cannot find the hotel.'],0,'ข้อความแรกบอกว่าโปรเจกเตอร์ในห้องประชุมเสีย (isn\'t working)','อ่านจับใจความ'],
+    ['At 9:17 A.M., why does Ms. Ortiz write, "They usually keep spare equipment"?',['To explain why she will contact the hotel','To suggest that Mr. Lam buy a projector','To complain about the hotel\'s service','To ask Mr. Lam to return some equipment'],0,'เธอบอกว่าจะโทรหาโรงแรม แล้วให้เหตุผลว่าโรงแรมมักมีอุปกรณ์สำรอง คำถามแบบนี้ต้องดูประโยครอบข้างเสมอ','ความหมายในแชต'],
+    ['What does Mr. Lam say he will do?',['Print copies of the slides','Reschedule the presentation','Call the front desk','Borrow a laptop'],0,'เขาพิมพ์ว่า I\'ll print a few copies of the slides just in case','รายละเอียด']
+  ]);
+  addR({label:'Online chat discussion · Part 7 (แนว TNI)',text:'Grace Kim [2:05 P.M.]\nTeam, the printing company just told me our product catalogs will arrive on Thursday instead of Tuesday.\n\nOmar Haddad [2:06 P.M.]\nThat\'s cutting it close. The trade show opens on Friday morning.\n\nGrace Kim [2:07 P.M.]\nI know. Could someone pick them up directly from the printer on Thursday? That would save a day.\n\nLisa Tran [2:09 P.M.]\nI can do that. The printer is near my apartment.\n\nOmar Haddad [2:10 P.M.]\nThanks, Lisa. I\'ll reserve a van so you don\'t have to use your own car.\n\nGrace Kim [2:12 P.M.]\nPerfect. Lisa, please bring them straight to the convention center. Our booth number is 214.'},[
+    ['What problem does Ms. Kim mention?',['A delivery will be late.','A booth has been canceled.','Some catalogs contain errors.','The trade show has been moved.'],0,'แคตตาล็อกจะมาถึงวันพฤหัสแทนวันอังคาร คือส่งช้ากว่าเดิม','อ่านจับใจความ'],
+    ['At 2:06 P.M., what does Mr. Haddad most likely mean when he writes, "That\'s cutting it close"?',['There will be little time before the event.','The printer is located close to the office.','The catalogs are too expensive.','He disagrees with Ms. Kim\'s plan.'],0,'cutting it close = เวลาเฉียดฉิว เพราะงานแสดงสินค้าเปิดวันศุกร์ ถัดจากวันที่ของมาถึงแค่วันเดียว','ความหมายในแชต'],
+    ['What will Mr. Haddad do?',['Reserve a vehicle','Pick up the catalogs','Set up the booth','Call the printing company'],0,'เขาบอกว่า I\'ll reserve a van (จองรถตู้)','รายละเอียด']
+  ]);
+  addR({label:'Advertisement · Part 7 (แนว TNI)',text:'SUNRISE FITNESS CENTER\nGrand Reopening!\n\nAfter two months of renovations, Sunrise Fitness Center on Maple Avenue is open again with brand-new equipment, a larger yoga studio, and an indoor pool. To celebrate, we are offering:\n• No registration fee for anyone who joins before June 30\n• A free personal training session for new members\n• 10 percent off annual memberships paid in full\n\nOpening hours: Monday–Friday, 6:00 A.M.–10:00 P.M.; Saturday–Sunday, 8:00 A.M.–8:00 P.M.\nFree parking is available behind the building. Visit www.sunrisefit.com for class schedules.'},[
+    ['What is the purpose of the advertisement?',['To announce that a business has reopened','To recruit personal trainers','To introduce a new yoga teacher','To announce a change in parking rules'],0,'หัวเรื่องคือ Grand Reopening และบอกว่าเปิดอีกครั้งหลังปรับปรุง','จุดประสงค์'],
+    ['What is NOT mentioned as a new feature of the center?',['A café','New equipment','A larger yoga studio','An indoor pool'],0,'โฆษณาพูดถึงอุปกรณ์ใหม่ สตูดิโอโยคะใหญ่ขึ้น และสระในร่ม แต่ไม่มีคาเฟ่ คำถาม NOT ให้ตัดตัวเลือกที่เจอในบทอ่านออกทีละข้อ','NOT/ข้อใดไม่ถูก'],
+    ['How can a new member get a discount?',['By paying for a full year at once','By registering online','By joining after June 30','By bringing a friend'],0,'ลด 10% สำหรับสมาชิกรายปีที่จ่ายเต็มจำนวน (annual memberships paid in full)','รายละเอียด']
+  ]);
+  addR({label:'Advertisement + Email · Part 7 (สองบท แนว TNI)',texts:[
+    {label:'Advertisement',text:'MERIDIAN CONFERENCE ROOMS\nModern meeting spaces in the heart of downtown\n\nRoom     Capacity     Hourly rate\nBirch    8 people     $40\nCedar    20 people    $75\nMaple    40 people    $120\nOak      80 people    $200\n\nAll rooms include Wi-Fi and a projector. Catering can be arranged for groups of 10 or more. Book a room for three or more hours and receive a 10% discount.'},
+    {label:'Email',text:'To: bookings@meridianrooms.com\nFrom: Paula Grant\nDate: April 2\nSubject: Room reservation\n\nHello,\n\nI would like to reserve a room for a training workshop on April 15 from 9:00 A.M. to 1:00 P.M. We expect 25 participants. We would also like lunch to be served at noon. Could you send me a menu and confirm the total price?\n\nThank you,\nPaula Grant\nTraining Coordinator, NovaTech'}]},[
+    ['What is indicated about all the rooms?',['They have a projector.','They can hold 20 people.','They include free lunch.','They are available on weekends only.'],0,'โฆษณาเขียนว่า All rooms include Wi-Fi and a projector','ข้อใดถูก'],
+    ['Which room will Ms. Grant most likely reserve?',['Birch','Cedar','Maple','Oak'],2,'มีผู้เข้าร่วม 25 คน ห้อง Cedar จุได้แค่ 20 จึงต้องเป็น Maple (40 คน) ต้องโยงข้อมูลจากอีเมลกับตารางในโฆษณา','โยงสองบท'],
+    ['Why will Ms. Grant most likely receive a discount?',['She will book the room for more than three hours.','She is a returning customer.','She booked a month in advance.','She will order lunch.'],0,'จอง 9:00–13:00 คือ 4 ชั่วโมง ได้ส่วนลด 10% ตามเงื่อนไขในโฆษณา','โยงสองบท'],
+    ['What does Ms. Grant ask for?',['A menu','A larger room','A projector','A parking pass'],0,'เธอเขียนว่า Could you send me a menu','รายละเอียด']
+  ]);
+
+  /* Part 2 (ตัวเลือกไม่สลับ จึงกำหนดตำแหน่งคำตอบให้กระจาย) */
+  [
+   ['tl1','Who\'s in charge of the new marketing campaign?',['It starts next month.','Ms. Patel is leading it.','Yes, it was very successful.'],1,'Who ถามคน ต้องตอบชื่อคน ตัวเลือกที่ขึ้นต้นด้วย Yes ใช้ตอบคำถาม Wh- ไม่ได้'],
+   ['tl2','Why hasn\'t the shipment arrived yet?',['By express mail.','About twenty boxes.','There was a problem at customs.'],2,'Why ถามเหตุผล คำตอบที่บอกสาเหตุคือมีปัญหาที่ศุลกากร'],
+   ['tl3','Would you like me to book a table for the client dinner?',['That would be helpful, thanks.','I\'d like the chicken, please.','He\'s a new client.'],0,'เป็นการเสนอความช่วยเหลือ ตอบรับด้วย That would be helpful ตัวเลือกอื่นจงใจใช้คำที่เกี่ยวกับ dinner/client มาหลอก'],
+   ['tl4','When will the renovation of the lobby be finished?',['In the main building.','I haven\'t heard yet.','Some new carpets.'],1,'คำตอบอ้อมแบบ "ยังไม่ได้ยินข่าว" ถูกบ่อยใน TOEIC ส่วน In the main building ตอบ Where'],
+   ['tl5','Isn\'t the printer on the third floor working?',['Twenty pages, please.','On the third floor.','A technician is fixing it now.'],2,'ตอบว่าช่างกำลังซ่อมอยู่ แปลว่าเครื่องเสีย ตัวเลือกที่พูด third floor ซ้ำเป็นกับดักเสียงซ้ำ'],
+   ['tl6','Where should I put these boxes of brochures?',['In the storage room is fine.','About the new products.','Yes, I printed them.'],0,'Where ถามสถานที่ ตอบว่าห้องเก็บของ'],
+   ['tl7','How often do you hold team meetings?',['For about an hour.','Every Monday morning.','In conference room B.'],1,'How often ถามความถี่ ตอบ Every Monday morning ส่วน For about an hour ตอบ How long'],
+   ['tl8','Should we take a taxi or the subway to the airport?',['I\'ll take two, please.','Yes, the flight leaves at noon.','The subway is faster at this hour.'],2,'คำถามแบบให้เลือก (A or B) ห้ามตอบ Yes/No ให้ตอบตัวเลือกใดตัวเลือกหนึ่ง'],
+   ['tl9','The quarterly report is due tomorrow, isn\'t it?',['Actually, it\'s been extended to Friday.','He reported it yesterday.','Four times a year.'],0,'คำถามแบบ tag question ตอบด้วยข้อมูลจริงได้ Actually บอกว่าเลื่อนไปวันศุกร์แล้ว'],
+   ['tl10','Can you help me set up the projector?',['The project is almost done.','Sure, give me a minute.','It was set up in 2015.'],1,'คำขอความช่วยเหลือ ตอบรับด้วย Sure ตัวเลือก project เป็นกับดักเสียงคล้าย (projector/project)']
+  ].forEach(function(r){ ITEMS.push({id:r[0],t:'l',cat:'Part 2 ถามตอบ',q:r[1],o:r[2],a:r[3],e:r[4],tni:true}); });
+
+  /* Part 3 / Part 4 */
+  var TP3=[
+   {id:'tc1',lines:[['W','Hi, I\'d like to return this coffee maker. I bought it here last week, but it stopped working after two days.'],['M','I\'m sorry to hear that. Do you have your receipt?'],['W','Yes, here it is. I\'d rather exchange it for the same model, if possible.'],['M','Unfortunately, that model is sold out right now. We\'re expecting a new shipment on Friday.'],['W','Hmm, I need one before the weekend. I\'m hosting a brunch on Saturday.'],['M','In that case, I can give you store credit, and you could choose a different model today.']],
+    qs:[['Why is the woman at the store?',['To return a broken item','To buy a gift','To pick up an order','To apply for a job'],0,'เธอบอกว่าจะคืนเครื่องชงกาแฟที่เสีย (return this coffee maker ... stopped working)'],
+        ['What does the man say about the model?',['It is currently out of stock.','It is on sale this week.','It has a two-year warranty.','It is no longer made.'],0,'sold out right now = ตอนนี้ของหมด (out of stock) ข้อสอบชอบเปลี่ยนคำให้ความหมายเดียวกัน'],
+        ['What does the man offer to do?',['Give the woman store credit','Repair the coffee maker','Deliver an item on Saturday','Call another branch'],0,'เขาเสนอ I can give you store credit']]},
+   {id:'tc2',lines:[['M','Excuse me, I\'m attending the medical conference at the convention center today. Does the hotel have a shuttle?'],['W','Yes, it leaves from the main entrance. Here\'s today\'s schedule.'],['M','Thanks. My first session starts at nine thirty, and I\'d like to get there about half an hour early to register.'],['W','The ride takes around twenty-five minutes. If you take the second bus of the morning, you\'ll arrive right on time.'],['M','Great. Is breakfast still being served?'],['W','Yes, the restaurant on the ground floor is open until ten.']],
+    qs:[['Why is the man going to the convention center?',['To attend a conference','To give a sales presentation','To meet a client for breakfast','To pick up a package'],0,'เขาบอกว่า I\'m attending the medical conference'],
+        ['Look at the graphic. What time will the man most likely take the shuttle?',['7:45 A.M.','8:30 A.M.','9:15 A.M.','10:00 A.M.'],1,'ผู้หญิงแนะนำรถรอบที่สองของเช้า (the second bus) ดูตารางแล้วคือ 8:30 ถึงศูนย์ประชุม 8:55 ทันลงทะเบียนก่อน 9:00 พอดี คำถาม Look at the graphic คำตอบจะไม่ถูกพูดตรงๆ ต้องโยงกับตาราง'],
+        ['What does the woman say about the restaurant?',['It is open until ten o\'clock.','It is on the top floor.','It is closed for renovation.','It serves free breakfast.'],0,'the restaurant on the ground floor is open until ten']]}
+  ];
+  var TP4=[
+   {id:'tt1',kind:'ข้อความเสียงทางโทรศัพท์',v:'am_michael',text:'Hi, this is Martin from Greenleaf Office Furniture calling for Ms. Yamada. I\'m calling about the twelve desks you ordered for your new office. Unfortunately, our delivery truck broke down this morning, so we won\'t be able to deliver them tomorrow as planned. We can bring them on Thursday instead, at no extra cost. To thank you for your patience, we\'d also like to give you a free set of desk lamps. Please call me back at 555-0148 to confirm that Thursday works for you.',
+    qs:[['Why is the speaker calling?',['To report a delivery delay','To confirm a payment','To offer a job','To change the size of an order'],0,'โทรมาแจ้งว่าส่งของพรุ่งนี้ไม่ได้ ต้องเลื่อนเป็นวันพฤหัส'],
+        ['What caused the problem?',['A vehicle broke down.','An item was out of stock.','An address was incorrect.','A worker was sick.'],0,'our delivery truck broke down = รถส่งของเสีย (vehicle = ยานพาหนะ คำที่ข้อสอบเปลี่ยนให้)'],
+        ['What does the speaker offer?',['Free desk lamps','A full refund','Express shipping','Free assembly'],0,'we\'d also like to give you a free set of desk lamps']]},
+   {id:'tt2',kind:'ไกด์นำชมพิพิธภัณฑ์',v:'af_nicole',text:'Good morning, everyone, and welcome to the Riverside Art Museum. I\'m Dana, and I\'ll be your guide today. Before we begin, please note that photography is allowed in most galleries, but not in the special exhibition on the second floor. Our tour will last about an hour. Afterward, I highly recommend the gallery talk on Asian ceramics, which is given by our chief curator. Also, the museum café is offering ten percent off all drinks today for tour participants. Just show your tour sticker at the counter.',
+    qs:[['Who most likely is the speaker?',['A tour guide','A museum curator','A café manager','A photographer'],0,'เธอบอกว่า I\'ll be your guide today'],
+        ['Look at the graphic. Where does the speaker recommend that listeners go after the tour?',['Gallery A','Gallery B','Gallery C','Gallery D'],1,'เธอแนะนำ gallery talk เรื่อง Asian ceramics ในตารางอยู่ที่ Gallery B'],
+        ['How can listeners receive a discount?',['By showing a sticker','By buying a membership','By visiting before noon','By booking online'],0,'Just show your tour sticker = แสดงสติกเกอร์ทัวร์ก็ได้ส่วนลด']]}
+  ];
+  TP3.forEach(function(s){ P3.push(s); SETS[s.id]={kind:'บทสนทนา',tr:s.lines.map(function(l){ return (l[0]==='W'?'ผู้หญิง':(l[0]==='N'?'ผู้ชายคนที่สอง':'ผู้ชาย'))+': '+l[1]; }).join('\n')};
+    s.qs.forEach(function(r,n){ ITEMS.push({id:'p3_'+s.id+'_'+(n+1),t:'p3',set:s.id,cat:'Part 3 บทสนทนา',q:r[0],o:r[1],a:r[2],e:r[3],group:s.id,tni:true}); }); });
+  TP4.forEach(function(s){ P4.push(s); SETS[s.id]={kind:s.kind,tr:s.text};
+    s.qs.forEach(function(r,n){ ITEMS.push({id:'p4_'+s.id+'_'+(n+1),t:'p4',set:s.id,cat:'Part 4 บทพูด',q:r[0],o:r[1],a:r[2],e:r[3],group:s.id,tni:true}); }); });
+  GFX.tc2='<p class="eyebrow" style="margin-bottom:8px">Hotel Shuttle · Morning Schedule</p>'+tbl(['Departs hotel','Arrives at convention center'],[['7:45 A.M.','8:10 A.M.'],['8:30 A.M.','8:55 A.M.'],['9:15 A.M.','9:40 A.M.'],['10:00 A.M.','10:25 A.M.']]);
+  GFX.tt2='<p class="eyebrow" style="margin-bottom:8px">Riverside Art Museum · Today\'s Gallery Talks</p>'+tbl(['Time','Location','Topic'],[['11:00 A.M.','Gallery A','Modern Sculpture'],['1:00 P.M.','Gallery B','Asian Ceramics'],['2:30 P.M.','Gallery C','Landscape Painting'],['4:00 P.M.','Gallery D','Photography']]);
+})();
+
 /* ===== logic ===== */
 var store = {
   get: function(k, d){ try{ var v = localStorage.getItem('t700:'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
@@ -912,7 +1043,15 @@ function pickGroups(t,n){
   byType(t).forEach(function(i){ if(!gs[i.group]){ gs[i.group]=[]; order.push(i.group); } gs[i.group].push(i); });
   return shuf(order).slice(0,n).reduce(function(a,g){ return a.concat(gs[g]); },[]);
 }
+function tniOf(t){ return byType(t).filter(function(i){ return i.tni; }); }
+function tniGroups(t,n){ var g={}; tniOf(t).forEach(function(i){ (g[i.group]=g[i.group]||[]).push(i); }); return shuf(Object.keys(g)).slice(0,n).reduce(function(a,k){ return a.concat(g[k]); },[]); }
+function tniCard(){
+  return '<div class="card"><div><h3>แนว TNI เน้นอะไร</h3><p class="muted">สรุปจากเอกสารติวที่คุณได้จาก TNI ส่วนข้อในชุดนี้ผมแต่งขึ้นใหม่ทั้งหมดตามแนวนั้น ไม่ได้คัดลอกจากเอกสาร</p><ul class="tni">'+
+    TNI_FOCUS.map(function(f){ return '<li><b>'+f[0]+'</b> '+esc(f[1])+'</li>'; }).join('')+'</ul></div></div>';
+}
 function buildItems(mode){
+  if(mode==='tnir') return shuf(tniOf('g')).slice(0,10).concat(tniGroups('s',1), tniGroups('r',2));
+  if(mode==='tnil') return shuf(tniOf('l')).slice(0,5).concat(tniGroups('p3',1), tniGroups('p4',1));
   if(mode==='gs') return shuf(byType('g')).slice(0,10);
   if(mode==='le') return shuf(byType('l')).slice(0,8);
   if(mode==='vb'){
@@ -948,6 +1087,11 @@ function practiceMenu(){
     menuCard('smr','สุ่มเฉพาะ Reading','15 ข้อจาก Part 5, 6, 7','สุ่ม Reading')+
     menuCard('sml','สุ่มเฉพาะ Listening','15 ข้อจาก Part 1 ถึง 4','สุ่ม Listening')+
     vbCard()+
+   '</div>'+
+   '<h2 style="font-size:20px">ชุดแนว TNI</h2><div class="grid menu">'+
+    tniCard()+
+    menuCard('tnir','แนว TNI · Reading','Part 5 จำนวน 10 ข้อ + Part 6 หนึ่งบท + Part 7 สองบท จากคลังแนว TNI '+(tniOf('g').length+tniOf('s').length+tniOf('r').length)+' ข้อ','เริ่ม Reading แนว TNI')+
+    menuCard('tnil','แนว TNI · Listening','Part 2 จำนวน 5 ข้อ + Part 3 และ Part 4 อย่างละชุด มีคำถาม Look at the graphic','เริ่ม Listening แนว TNI')+
    '</div>'+
    '<h2 style="font-size:20px">Reading</h2><div class="grid menu">'+
     menuCard('g','Part 5 เติมประโยค','สุ่ม 10 จาก '+cnt('g')+' ข้อ ควรตอบไม่เกิน 25 วินาทีต่อข้อ','เริ่ม 10 ข้อ')+
