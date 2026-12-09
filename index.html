@@ -1626,7 +1626,7 @@ function viewHome(){
    (est?'<div class="pin" style="left:'+estPct+'%"><span class="'+lc+' mono">ประมาณ '+est.v+'</span></div>':'')+'</div>'+
    '<div class="scale-ends mono"><span>10</span><span>990</span></div>'+
    '<p class="muted" style="font-size:13px">'+note+'</p></section>'+
-   profileCard()+'<section><h2 style="font-size:18px;margin-bottom:10px">เป้าหมายวันนี้</h2><div class="grid">'+
+   r700Card()+profileCard()+'<section><h2 style="font-size:18px;margin-bottom:10px">เป้าหมายวันนี้</h2><div class="grid">'+
      task('v','ศัพท์ 15 นาที','ทบทวน 10 คำจากแฟลชการ์ด',tl.v,'vocab','เปิดแฟลชการ์ด')+
      task('p','อ่านและไวยากรณ์ 30 นาที','Part 5, 6, 7 รวม 15 ข้อ',tl.p,'practice','ไปทำข้อสอบ')+
      task('l','ฟัง 15 นาที','Part 1 ถึง 4 อย่างน้อย 8 ข้อ',tl.l,'practice','ฝึกฟัง')+
@@ -1687,7 +1687,36 @@ function tniCard(){
   return '<div class="card"><div><h3>แนว TNI เน้นอะไร</h3><p class="muted">สรุปจากเอกสารติวที่คุณได้จาก TNI ส่วนข้อในชุดนี้ผมแต่งขึ้นใหม่ทั้งหมดตามแนวนั้น ไม่ได้คัดลอกจากเอกสาร</p><ul class="tni">'+
     TNI_FOCUS.map(function(f){ return '<li><b>'+f[0]+'</b> '+esc(f[1])+'</li>'; }).join('')+'</ul></div></div>';
 }
+/* ---------- ติวเร่ง 700: ชุดฝึกรายวัน ---------- */
+var R700_TIPS=[
+ ['Part 2','คำถาม Wh- ห้ามตอบ Yes/No · ตัวเลือกที่มีคำซ้ำหรือเสียงคล้ายคำถามมักผิด · คำตอบอ้อม เช่น "ยังไม่รู้" มักถูก'],
+ ['Part 1','ดูภาพก่อนเสียงเริ่ม ภาพไม่มีคนระวังตัวเลือก is being ...'],
+ ['Part 3–4','อ่านคำถามล่วงหน้า แล้วฟังหาเฉพาะคำตอบ ไม่ต้องเข้าใจทุกคำ'],
+ ['Part 5','ข้อชนิดของคำดูแค่คำรอบช่องว่าง: หลัง the/his ใช้นาม หน้านามใช้คุณศัพท์ ขยายกริยาใช้ -ly'],
+ ['Part 7','อ่านคำถามก่อนแล้วหาคำตอบ ทำบทสั้นก่อน บทหลายบทไว้ท้าย'],
+ ['ห้องสอบ','ห้ามเว้นว่าง ผิดไม่หักคะแนน ข้อที่ไม่ทันให้ฝนตัวเลือกเดียวกันหมด']
+];
+function r700Items(){
+  var used={}, out=[];
+  function add(list){ list.forEach(function(it){ if(!used[it.id]){ used[it.id]=1; out.push(it); } }); }
+  add(shuf(wrongItems().filter(function(it){ return !it.group; })).slice(0,6));
+  add(shuf(byType('p1')).slice(0,2));
+  add(smartPick(['l'],8));
+  add(pickGroups('p3',1)); add(pickGroups('p4',1));
+  add(smartPick(['g'],12));
+  add(pickGroups('r',2));
+  return out;
+}
+function r700Card(){
+  var done=!!todayLog().r7, days=Object.keys(state.log).filter(function(k){ return state.log[k].r7; }).length;
+  return '<section class="card r700"><div><p class="eyebrow">ติวเร่ง 700 · วันละประมาณ 50 นาที</p><h3>'+(done?'วันนี้ทำครบแล้ว เก่งมาก':'ชุดฝึกวันนี้')+'</h3>'+
+    '<p class="muted">ทบทวนข้อที่เคยผิด + Part 1, 2, 3, 4 + Part 5 จำนวน 12 ข้อ + Part 7 สองบท แอปเลือกข้อที่คุณอ่อนให้ก่อน · ทำครบไปแล้ว '+days+' วัน</p>'+
+    '<details style="margin-top:8px"><summary>ทริกเก็บคะแนนที่ต้องจำ</summary><ul class="tni">'+R700_TIPS.map(function(t){ return '<li><b>'+t[0]+'</b> '+esc(t[1])+'</li>'; }).join('')+'</ul></details>'+
+    '<p class="muted" style="font-size:13px;margin-top:8px">แนะนำ: ทำจำลองสอบทุกสุดสัปดาห์ และศัพท์ 15 นาทีต่อวันในแท็บคำศัพท์</p></div>'+
+    '<button class="btn primary" onclick="startPractice(\'r700\')">'+(done?'ทำอีกรอบ':'เริ่มติวเร่งวันนี้')+'</button></section>';
+}
 function buildItems(mode){
+  if(mode==='r700') return r700Items();
   if(mode==='tnir') return shuf(tniOf('g')).slice(0,10).concat(tniGroups('s',1), tniGroups('r',2));
   if(mode==='tnil') return shuf(tniOf('p1')).slice(0,2).concat(shuf(tniOf('l')).slice(0,6), tniGroups('p3',2), tniGroups('p4',2));
   if(mode==='gs') return shuf(byType('g')).slice(0,10);
@@ -1721,6 +1750,7 @@ function practiceMenu(){
   return '<div class="stack">'+
    (notice?'<div class="note">'+notice+'</div>':'')+
    '<h2 style="font-size:20px">สุ่มอัจฉริยะ</h2><p class="muted" style="margin-top:-6px">เลือกข้อที่เคยผิด ข้อที่ยังไม่เคยทำ และหมวดที่คะแนนต่ำก่อน ข้ามข้อที่เพิ่งทำถูก ทำไปแล้ว '+seenCount(READK.concat(LISTK)).n+' จาก '+seenCount(READK.concat(LISTK)).t+' ข้อ</p><div class="grid menu">'+
+    menuCard('r700','ติวเร่ง 700 (ชุดรายวัน)','ราว 40 ข้อ ทบทวนข้อที่ผิด + ฟัง Part 1–4 + Part 5 + Part 7 เลือกจากจุดอ่อน','เริ่มติวเร่ง')+
     menuCard('sm','สุ่มรวมทุกพาร์ต','20 ข้อ ผสม Reading และ Listening ตามจุดอ่อนของคุณ','เริ่มสุ่ม 20 ข้อ')+
     menuCard('smr','สุ่มเฉพาะ Reading','15 ข้อจาก Part 5, 6, 7','สุ่ม Reading')+
     menuCard('sml','สุ่มเฉพาะ Listening','15 ข้อจาก Part 1 ถึง 4','สุ่ม Listening')+
@@ -1799,6 +1829,7 @@ function passageHtml(it){
 }
 function summaryHtml(){
   if(P.game) return gameSummary();
+  if(P.mode==='r700' && !todayLog().r7) bump('r7');
   var n=P.items.length;
   if(!P.exam){
     return '<div class="stack"><div class="card stack"><p class="eyebrow">สรุปผล</p><h2 class="mono" style="font-size:48px">'+P.right+' / '+n+'</h2>'+
